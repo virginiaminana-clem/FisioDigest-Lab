@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FisioDigest Lab v1.6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Paleta personalizada basada en Granate y Rojos */
+        :root {
+            --color-granate: #8a1538;
+            --color-rojo-medico: #b91c1c;
+            --color-rosa-clinico: #f43f5e;
+        }
+        .bg-granate { background-color: var(--color-granate); }
+        .text-granate { color: var(--color-granate); }
+        .border-granate { border-color: var(--color-granate); }
+        
+        .card-anim { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-anim:hover { transform: translateY(-5px); box-shadow: 0 12px 20px -5px rgba(138, 21, 56, 0.2); }
+        
+        .draggable { cursor: grab; }
+        .draggable:active { cursor: grabbing; }
+        .dropzone.hovered { border-color: #f43f5e; background-color: #fff1f2; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900">
+
+    <header class="bg-granate text-white p-8 shadow-xl border-b-4 border-red-900">
+        <h1 class="text-3xl font-extrabold tracking-tight">FisioDigest Lab v1.6</h1>
+        <p class="text-red-100 text-lg font-medium mt-1">Laboratorio Clínico y Biomédico - Fisiopatología General del Aparato Digestivo</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-8">
+        <div id="dashboard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div onclick="openMod('ulcera')" class="card-anim bg-white p-6 rounded-2xl border-t-4 border-red-600 cursor-pointer shadow-md">
+                <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-red-700 font-bold">01</span>
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Estómago y Duodeno</h2>
+                <p class="text-gray-500 text-sm mt-2 leading-relaxed">Úlcera, H. pylori, Anemia y Marcadores Gástricos.</p>
+                <button class="mt-4 text-red-700 font-bold text-xs uppercase tracking-widest">Abrir Analítica →</button>
+            </div>
+
+            <div onclick="openMod('diarrea')" class="card-anim bg-white p-6 rounded-2xl border-t-4 border-rose-500 cursor-pointer shadow-md">
+                <div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-rose-700 font-bold">02</span>
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Síndrome Diarreico</h2>
+                <p class="text-gray-500 text-sm mt-2 leading-relaxed">Mecanismos osmóticos, secretores, exudativos y motores.</p>
+                <button class="mt-4 text-rose-700 font-bold text-xs uppercase tracking-widest">Abrir Analítica →</button>
+            </div>
+
+            <div onclick="openMod('hemorragia')" class="card-anim bg-white p-6 rounded-2xl border-t-4 border-red-400 cursor-pointer shadow-md">
+                <div class="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-red-600 font-bold">03</span>
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Hemorragia Digestiva</h2>
+                <p class="text-gray-500 text-sm mt-2 leading-relaxed">Ángulo de Treitz, Melenas, Rectorragias y Cribado de Sangre Oculta.</p>
+                <button class="mt-4 text-red-500 font-bold text-xs uppercase tracking-widest">Abrir Analítica →</button>
+            </div>
+
+            <div onclick="openMod('higado')" class="card-anim bg-white p-6 rounded-2xl border-t-4 border-pink-700 cursor-pointer shadow-md">
+                <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-pink-800 font-bold">04</span>
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Hígado y Hepatitis</h2>
+                <p class="text-gray-500 text-sm mt-2 leading-relaxed">Serología viral e interpretación analítica interactiva de la Cirrosis.</p>
+                <button class="mt-4 text-pink-800 font-bold text-xs uppercase tracking-widest">Abrir Analítica →</button>
+            </div>
+
+            <div onclick="openMod('pancreas')" class="card-anim bg-white p-6 rounded-2xl border-t-4 border-red-800 cursor-pointer shadow-md">
+                <div class="w-10 h-10 bg-red-200 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-red-900 font-bold">05</span>
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Páncreas Exocrino</h2>
+                <p class="text-gray-500 text-sm mt-2 leading-relaxed">Diagnóstico de Pancreatitis Aguda (Tríada enzimática y metabólica).</p>
+                <button class="mt-4 text-red-900 font-bold text-xs uppercase tracking-widest">Abrir Analítica →</button>
+            </div>
+
+            <div onclick="openMod('litiasis')" class="card-anim bg-white p-6 rounded-2xl border-t-4 border-rose-800 cursor-pointer shadow-md">
+                <div class="w-10 h-10 bg-rose-200 rounded-lg flex items-center justify-center mb-4">
+                    <span class="text-rose-900 font-bold">06</span>
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Vías Biliares</h2>
+                <p class="text-gray-500 text-sm mt-2 leading-relaxed">Patrón obstructivo extrahepático, enzimas de colestasis y bilirrubina.</p>
+                <button class="mt-4 text-rose-900 font-bold text-xs uppercase tracking-widest">Abrir Analítica →</button>
+            </div>
+        </div>
+
+        <div id="content-area" class="hidden mt-8 bg-white p-10 rounded-3xl shadow-2xl border border-slate-200">
+            <button onclick="goHome()" class="mb-8 flex items-center text-slate-400 hover:text-granate transition-colors font-semibold">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Volver al Menú Principal
+            </button>
+            <div id="app-logic"></div>
+        </div>
+    </main>
+
+    <script>
+        const contentArea = document.getElementById('content-area');
+        const dashboard = document.getElementById('dashboard');
+        const appLogic = document.getElementById('app-logic');
+
+        function goHome() {
+            contentArea.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+        }
+
+        function openMod(type) {
+            dashboard.classList.add('hidden');
+            contentArea.classList.remove('hidden');
+            renderApp(type);
+        }
+
+        function renderApp(type) {
+            if (type === 'ulcera') {
+                appLogic.innerHTML = `
+                    <div class="border-b border-slate-100 pb-6 mb-8">
+                        <h2 class="text-3xl font-bold text-granate">Módulo 1: Patología Gástrica y Duodenal</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <button onclick="showSubAct('h_pylori')" id="tab-pylori" class="px-6 py-2 bg-granate text-white font-bold rounded-full text-sm shadow-lg">Actividad A: Diagnóstico H. Pylori</button>
+                        <button onclick="showSubAct('cancer_gastrico')" id="tab-cancer" class="px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200">Actividad B: Hematología y Marcadores (Cáncer)</button>
+                    </div>
+                    <div id="sub-act-content"></div>
+                `;
+                showSubAct('h_pylori');
+            } else if (type === 'diarrea') {
+                appLogic.innerHTML = `
+                    <div class="border-b border-slate-100 pb-6 mb-8">
+                        <h2 class="text-3xl font-bold text-rose-600">Módulo 2: Clasificación Fisiopatológica de las Diarreas</h2>
+                        <p class="text-sm text-slate-500 mt-2">Arrastra cada tarjeta clínica gris sobre la casilla del mecanismo fisiopatológico correspondiente.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
+                        <div class="space-y-4">
+                            <h3 class="font-bold text-slate-700 text-sm uppercase tracking-wider">Mecanismos Fisiopatológicos</h3>
+                            <div class="dropzone p-5 border-2 border-dashed border-rose-200 rounded-2xl bg-rose-50/30 flex flex-col justify-center items-center min-h-[100px]" data-mechanism="osmotica" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="handleDrop(event)">
+                                <span class="text-xs font-bold text-rose-700 uppercase">Diarrea Osmótica (Cesa con ayuno)</span>
+                                <div class="target-content mt-2 w-full text-center"></div>
+                            </div>
+                            <div class="dropzone p-5 border-2 border-dashed border-rose-200 rounded-2xl bg-rose-50/30 flex flex-col justify-center items-center min-h-[100px]" data-mechanism="secretora" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="handleDrop(event)">
+                                <span class="text-xs font-bold text-red-700 uppercase">Diarrea Secretora (No cesa con ayuno)</span>
+                                <div class="target-content mt-2 w-full text-center"></div>
+                            </div>
+                            <div class="dropzone p-5 border-2 border-dashed border-rose-200 rounded-2xl bg-rose-50/30 flex flex-col justify-center items-center min-h-[100px]" data-mechanism="exudativa" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="handleDrop(event)">
+                                <span class="text-xs font-bold text-red-900 uppercase">Diarrea Exudativa / Inflamatoria</span>
+                                <div class="target-content mt-2 w-full text-center"></div>
+                            </div>
+                            <div class="dropzone p-5 border-2 border-dashed border-rose-200 rounded-2xl bg-rose-50/30 flex flex-col justify-center items-center min-h-[100px]" data-mechanism="motora" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="handleDrop(event)">
+                                <span class="text-xs font-bold text-granate uppercase">Diarrea por Alteración de la Motilidad</span>
+                                <div class="target-content mt-2 w-full text-center"></div>
+                            </div>
+                        </div>
+                        <div id="draggables-container" class="space-y-3">
+                            <div id="drag-1" draggable="true" ondragstart="handleDragStart(event)" class="draggable p-4 bg-white border border-slate-200 shadow-sm rounded-xl text-sm text-slate-700" data-correct="osmotica">Solutos no absorbibles en la luz intestinal (Laxantes o déficit de lactasa) que retienen agua.</div>
+                            <div id="drag-2" draggable="true" ondragstart="handleDragStart(event)" class="draggable p-4 bg-white border border-slate-200 shadow-sm rounded-xl text-sm text-slate-700" data-correct="secretora">Estimulación de secreción activa de electrolitos por enterotoxinas bacterianas (Cólera, E. coli).</div>
+                            <div id="drag-3" draggable="true" ondragstart="handleDragStart(event)" class="draggable p-4 bg-white border border-slate-200 shadow-sm rounded-xl text-sm text-slate-700" data-correct="exudativa">Lesión de la mucosa con inflamación, ulceración y exudación de moco, sangre y pus (Crohn).</div>
+                            <div id="drag-4" draggable="true" ondragstart="handleDragStart(event)" class="draggable p-4 bg-white border border-slate-200 shadow-sm rounded-xl text-sm text-slate-700" data-correct="motora">Hiperperistaltismo que acorta el tiempo de contacto del quimo con la mucosa (Intestino irritable).</div>
+                        </div>
+                    </div>
+                    <div id="diarrea-feedback" class="mt-6 text-center font-bold text-red-700 hidden">¡Excelente! Has clasificado todos los tipos de diarrea correctamente.</div>
+                `;
+            } else if (type === 'hemorragia') {
+                appLogic.innerHTML = `
+                    <div class="border-b border-slate-100 pb-6 mb-8">
+                        <h2 class="text-3xl font-bold text-red-500">Módulo 3: Fisiopatología de las Hemorragias Digestivas</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <button onclick="showSubHemo('origen')" id="tab-origen" class="px-6 py-2 bg-red-500 text-white font-bold rounded-full text-sm shadow-lg">Actividad A: Diagnóstico del Origen</button>
+                        <button onclick="showSubHemo('guayaco')" id="tab-guayaco" class="px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200">Actividad B: Validación Preanalítica (Guayaco)</button>
+                    </div>
+                    <div id="hemo-act-content"></div>
+                `;
+                showSubHemo('origen');
+            } else if (type === 'higado') {
+                renderSubHepMenu();
+                showSubHep('hepatitis');
+            } else if (type === 'pancreas') {
+                panHits = 0;
+                appLogic.innerHTML = `
+                    <h2 class="text-3xl font-bold text-red-900 mb-6">Caso: Diagnóstico de Pancreatitis Aguda</h2>
+                    <p class="mb-6 text-slate-600">Un paciente ingresa en urgencias con dolor abdominal agudo transfixiante (en cinturón). Selecciona los 3 hallazgos analíticos maestros requeridos para confirmar el cuadro:</p>
+                    <div class="space-y-3">
+                        <button onclick="checkPan(true, this)" class="w-full text-left p-4 border rounded-xl bg-white hover:bg-red-50 border-slate-200 transition font-medium">A) Amilasemia elevada (superior a 3 veces el límite normal alto)</button>
+                        <button onclick="checkPan(false, this)" class="w-full text-left p-4 border rounded-xl bg-white hover:bg-red-50 border-slate-200 transition font-medium">B) Marcada disminución de las transaminasas AST/ALT por lisis celular</button>
+                        <button onclick="checkPan(true, this)" class="w-full text-left p-4 border rounded-xl bg-white hover:bg-red-50 border-slate-200 transition font-medium">C) Hiperglucemia marcada secundaria a hiposecreción de insulina endocrina</button>
+                        <button onclick="checkPan(true, this)" class="w-full text-left p-4 border rounded-xl bg-white hover:bg-red-50 border-slate-200 transition font-medium">D) Hipocalcemia por saponificación de grasas peritoneales en casos graves</button>
+                    </div>
+                    <div id="feedback" class="mt-6 text-center text-red-800 font-bold"></div>
+                `;
+            } else if (type === 'litiasis') {
+                litHits = 0;
+                appLogic.innerHTML = `
+                    <h2 class="text-3xl font-bold text-rose-900 mb-6">Módulo 6: Síndrome de Obstrucción Biliar (Litiasis)</h2>
+                    <p class="mb-6 text-slate-600">Un paciente presenta un cálculo (litiasis biliar) impactado en el colédoco obstruyendo el flujo biliar (colestasis extrahepática). Selecciona las 3 alteraciones analíticas que componen el perfil del laboratorio obstructivo:</p>
+                    <div class="space-y-3">
+                        <button onclick="checkLit(true, this)" class="w-full text-left p-4 border rounded-xl bg-white hover:bg-rose-50 border-slate-200 transition font-medium">A) Elevación marcada de Fosfatasa Alcalina (FA) y GGT (Enzimas de colestasis)</button>
+                        <button onclick="checkLit(true, this)" class="w-full text-left p-4 border rounded-xl bg-white hover:bg-rose-50 border-slate-200 transition font-medium">B) Aumento de Bilirrubina Conjugada / Directa en suero (Hiperbilirrubinemia obstructiva)</button>
+                        <button onclick="checkLit(false, this)" class="w-full text-left p-4 border rounded-xl bg-white hover:bg-rose-50 border-slate-200 transition font-medium">C) Descenso de la Hemoglobina Glucosilada por daño acinar</button>
+                        <button onclick="checkLit(true, this)" class="w-full text-left p-4 border rounded-xl bg-white hover:bg-rose-50 border-slate-200 transition font-medium">D) Presencia de Bilirrubinuria (coluria) en la tira reactiva de orina</button>
+                    </div>
+                    <div id="lit-feedback" class="mt-6 text-center text-rose-800 font-bold"></div>
+                `;
+            }
+        }
+
+        // SUB-MÓDULO DE ACTIVIDADES DE ESTÓMAGO (MÓDULO 1)
+        function showSubAct(name) {
+            const container = document.getElementById('sub-act-content');
+            const tabPylori = document.getElementById('tab-pylori');
+            const tabCancer = document.getElementById('tab-cancer');
+            
+            if(name === 'h_pylori') {
+                tabPylori.className = "px-6 py-2 bg-granate text-white font-bold rounded-full text-sm shadow-lg";
+                tabCancer.className = "px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200";
+                container.innerHTML = `
+                    <p class="mb-4 text-slate-800 text-sm font-medium">¿Cuál es la técnica analítica de elección NO INVASIVA fundamentada en la actividad de las enzimas de la bacteria Helicobacter pylori?</p>
+                    <div class="space-y-2">
+                        <button onclick="alert('Incorrecto. La endoscopia con biopsia es una técnica altamente invasiva.')" class="p-4 border rounded-xl bg-white w-full text-left hover:bg-red-50 text-sm border-slate-200 transition">A) Endoscopia Gástrica con Test Rápido de la Ureasa en Muestra de Biopsia Tissue</button>
+                        <button onclick="alert('¡Excelente! El test del aliento 13C es la técnica no invasiva de elección por su alta sensibilidad y especificidad.')" class="p-4 border rounded-xl bg-white w-full text-left hover:bg-red-50 text-sm border-slate-200 transition">B) Test del Aliento con Urea Marcada (13C)</button>
+                        <button onclick="alert('Incorrecto. El cultivo bacteriano requiere toma de biopsia por endoscopia, por lo que constituye un método invasivo.')" class="p-4 border rounded-xl bg-white w-full text-left hover:bg-red-50 text-sm border-slate-200 transition">C) Aislamiento Microbiológico mediante Cultivo en Medio Selectivo de Biopsia Gástrica</button>
+                    </div>
+                `;
+            } else if (name === 'cancer_gastrico') {
+                tabPylori.className = "px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200";
+                tabCancer.className = "px-6 py-2 bg-granate text-white font-bold rounded-full text-sm shadow-lg";
+                container.innerHTML = `
+                    <p class="mb-4 text-slate-800 text-sm font-medium">¿Cuál es la vía de diseminación preferente a distancia del adenocarcinoma gástrico maligno avanzada y sus hallazgos típicos?</p>
+                    <div class="space-y-2">
+                        <button onclick="alert('¡Correcto! Diseminación linfática y hemática con afectación secundaria preferente en el parénquima hepático.')" class="p-4 border rounded-xl bg-white w-full text-left hover:bg-red-50 text-sm border-slate-200 transition">A) Diseminación linfática y hemática con metástasis preferente en el Hígado</button>
+                        <button onclick="alert('Incorrecto. Esa vía corresponde a la extensión directa local por vecindad ó peritoneo.')" class="p-4 border rounded-xl bg-white w-full text-left hover:bg-red-50 text-sm border-slate-200 transition">B) Extensión exclusivamente por contigüidad peritoneal hacia el bazo y polo renal</button>
+                        <button onclick="alert('Incorrecto. La diseminación aérea o respiratoria es típica de patologías pulmonares.')" class="p-4 border rounded-xl bg-white w-full text-left hover:bg-red-50 text-sm border-slate-200 transition">C) Diseminación aérea bronquial hacia vías respiratorias superiores</button>
+                    </div>
+                `;
+            }
+        }
+
+        // SUB-MÓDULO DE ACTIVIDADES DE HEMORRAGIA (MÓDULO 3)
+        function showSubHemo(name) {
+            const container = document.getElementById('hemo-act-content');
+            const tabOrigen = document.getElementById('tab-origen');
+            const tabGuayaco = document.getElementById('tab-guayaco');
+            
+            if (name === 'origen') {
+                tabOrigen.className = "px-6 py-2 bg-red-500 text-white font-bold rounded-full text-sm shadow-lg";
+                tabGuayaco.className = "px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200";
+                container.innerHTML = `
+                    <p class="mb-4 text-slate-800 text-sm font-medium">Clasifica el origen de la hemorragia respecto al Ángulo de Treitz basándote en la clínica visual:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 bg-slate-100 border border-slate-200 rounded-2xl text-center">
+                            <span class="block font-bold text-slate-800 mb-3 text-sm">Caso 1: Heces negras, pastosas y malolientes (Melenas)</span>
+                            <div class="flex justify-center gap-2">
+                                <button onclick="alert('¡Correcto! Las melenas indican sangrado ALTO (proximal al ángulo de Treitz) porque la sangre se ha digerido.')" class="bg-red-700 hover:bg-red-800 text-white px-3 py-2 rounded-xl text-xs font-bold transition">H. ALTA</button>
+                                <button onclick="alert('Incorrecto. La sangre digerida indica que ha pasado por el estómago/duodeno, correspondiendo a una alta.')" class="bg-slate-500 hover:bg-slate-600 text-white px-3 py-2 rounded-xl text-xs font-bold transition">H. BAJA</button>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-rose-50 border border-rose-100 rounded-2xl text-center">
+                            <span class="block font-bold text-rose-900 mb-3 text-sm">Caso 2: Emisión de sangre roja brillante por el ano (Rectorragia)</span>
+                            <div class="flex justify-center gap-2">
+                                <button onclick="alert('Incorrecto. La sangre roja y fresca no ha sufrido digestión, indicando un origen distal al ángulo de Treitz.')" class="bg-slate-500 hover:bg-slate-600 text-white px-3 py-2 rounded-xl text-xs font-bold transition">H. ALTA</button>
+                                <button onclick="alert('¡Correcto! Sangre roja fresca indica sangrado BAJO (distal al ángulo de Treitz) sin digestión bacteriana intestinal.')" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition">H. BAJA</button>
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (name === 'guayaco') {
+                tabOrigen.className = "px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200";
+                tabGuayaco.className = "px-6 py-2 bg-red-500 text-white font-bold rounded-full text-sm shadow-lg";
+                container.innerHTML = `
+                    <p class="mb-4 text-slate-800 text-sm font-medium">Fase de validación preanalítica para el Cribado de Sangre Oculta en Heces (Método de Guayaco):</p>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-sm">
+                            <span class="font-medium text-slate-700">Incidencia 1: El paciente consumió rábano, brócoli y carnes rojas sangrantes los 3 días previos a la recogida.</span>
+                            <div class="flex gap-2 w-full md:w-auto justify-end">
+                                <button onclick="alert('Incorrecto. Estos alimentos contienen actividad pseudoperoxidasa vegetal y animal, provocando falsos positivos. Se debe rechazar.')" class="bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-slate-300">Aceptar Muestra</button>
+                                <button onclick="alert('¡Correcto! Muestra rechazada adecuadamente para evitar falsos positivos por actividad pseudoperoxidasa exógena.')" class="bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-red-700">Rechazar Muestra</button>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-sm">
+                            <span class="font-medium text-slate-700">Incidencia 2: El paciente tomó dosis elevadas de Vitamina C (ácido ascórbico) como suplemento diario.</span>
+                            <div class="flex gap-2 w-full md:w-auto justify-end">
+                                <button onclick="alert('Incorrecto. El ácido ascórbico es un potente agente reductor que interfiere en la reacción de oxidación, dando falsos negativos. Debe rechazarse.')" class="bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-slate-300">Aceptar Muestra</button>
+                                <button onclick="alert('¡Correcto! Muestra rechazada con éxito. La vitamina C causa falsos negativos bloqueando la reacción de cambio cromático.')" class="bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-red-700">Rechazar Muestra</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // MENÚ EXCLUSIVO PARA EL MÓDULO DE HÍGADO (MÓDULO 4)
+        function renderSubHepMenu() {
+            appLogic.innerHTML = `
+                <div class="border-b border-slate-100 pb-6 mb-8">
+                    <h2 class="text-3xl font-bold text-pink-800">Módulo 4: Fisiopatología Hepática</h2>
+                </div>
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <button onclick="showSubHep('hepatitis')" id="tab-hepatitis" class="px-6 py-2 bg-pink-800 text-white font-bold rounded-full text-sm shadow-lg">Actividad A: Virología y Transmisión</button>
+                    <button onclick="showSubHep('cirrosis')" id="tab-cirrosis" class="px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200">Actividad B: Perfil Analítico de la Cirrosis</button>
+                </div>
+                <div id="hep-act-content"></div>
+            `;
+        }
+
+        function showSubHep(name) {
+            const container = document.getElementById('hep-act-content');
+            const tabHepatitis = document.getElementById('tab-hepatitis');
+            const tabCirrosis = document.getElementById('tab-cirrosis');
+            if(!container) return;
+            
+            if (name === 'hepatitis') {
+                tabHepatitis.className = "px-6 py-2 bg-pink-800 text-white font-bold rounded-full text-sm shadow-lg";
+                tabCirrosis.className = "px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200";
+
+                container.innerHTML = `
+                    <div class="mb-4 p-4 bg-rose-50 border border-rose-100 rounded-xl text-sm text-slate-700 font-medium">
+                        <h4 class="font-bold text-rose-900 mb-1">Fase 1: Dos columnas de Vías de Transmisión</h4>
+                        Relaciona cada virus seleccionando su vía de transmisión correcta según los contenidos teóricos.
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-5 border border-slate-200 rounded-2xl shadow-sm mb-6">
+                        <div class="space-y-3 font-semibold text-sm text-slate-800">
+                            <div class="flex items-center justify-between p-2 bg-slate-50 border border-slate-200 rounded-lg"><span>Virus A (VHA)</span><select id="v-vha" class="p-1 border text-xs rounded-lg bg-white"><option value="">Vía...</option><option value="fecal">Fecal-Oral</option><option value="parenteral">Parenteral/Sexual</option></select></div>
+                            <div class="flex items-center justify-between p-2 bg-slate-50 border border-slate-200 rounded-lg"><span>Virus B (VHB)</span><select id="v-vhb" class="p-1 border text-xs rounded-lg bg-white"><option value="">Vía...</option><option value="fecal">Fecal-Oral</option><option value="parenteral">Parenteral/Sexual</option></select></div>
+                            <div class="flex items-center justify-between p-2 bg-slate-50 border border-slate-200 rounded-lg"><span>Virus C (VHC)</span><select id="v-vhc" class="p-1 border text-xs rounded-lg bg-white"><option value="">Vía...</option><option value="fecal">Fecal-Oral</option><option value="parenteral">Parenteral/Sexual</option></select></div>
+                            <div class="flex items-center justify-between p-2 bg-slate-50 border border-slate-200 rounded-lg"><span>Virus E (VHE)</span><select id="v-vhe" class="p-1 border text-xs rounded-lg bg-white"><option value="">Vía...</option><option value="fecal">Fecal-Oral</option><option value="parenteral">Parenteral/Sexual</option></select></div>
+                        </div>
+                        <div class="flex flex-col justify-center items-center bg-slate-50 p-4 border border-dashed border-slate-300 rounded-xl">
+                            <button onclick="validateHepatitisTrans()" class="bg-pink-800 hover:bg-pink-900 text-white font-bold py-2 px-6 rounded-xl text-sm shadow">Validar Columnas</button>
+                            <p id="trans-feedback" class="mt-3 text-xs font-bold text-center"></p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 bg-red-50 border border-red-100 rounded-2xl text-sm font-medium">
+                        <h4 class="font-bold text-red-900 mb-2">Fase 2: Biología del Virus Defectivo</h4>
+                        <p class="mb-3 text-slate-700">El <b>Virus D (Delta)</b> es un virusoide clasificado como defectivo. ¿Qué requiere estrictamente para poder multiplicarse?</p>
+                        <select onchange="if(this.value==='correct') { alert('¡Excelente! El VHD necesita obligatoriamente la cubierta HBsAg del VHB.'); } else { alert('Incorrecto. El VHD no guarda relación con virus de transmisión entérica.'); }" class="w-full p-2.5 border rounded-xl bg-white border-slate-200 text-sm">
+                            <option value="">Selecciona la condición...</option>
+                            <option value="wrong1">Coinfección con virus de transmisión fecal-oral como el VHA</option>
+                            <option value="correct">Coexistencia activa o presencia previa del virus de la Hepatitis B (VHB)</option>
+                        </select>
+                    </div>
+                `;
+            } else if (name === 'cirrosis') {
+                tabHepatitis.className = "px-6 py-2 bg-slate-100 text-slate-600 font-bold rounded-full text-sm hover:bg-slate-200";
+                tabCirrosis.className = "px-6 py-2 bg-pink-800 text-white font-bold rounded-full text-sm shadow-lg";
+
+                container.innerHTML = `
+                    <div class="mb-4 p-4 bg-pink-50 border border-pink-100 rounded-xl text-sm text-slate-700 font-medium">
+                        <h4 class="font-bold text-pink-900 mb-1">Reto de Laboratorio: Perfil de Cirrosis Descompensated</h4>
+                        Completa los parámetros analíticos en blanco seleccionando el comportamiento fisiopatológico esperado según tus apuntes teóricos de clase.
+                    </div>
+
+                    <div class="bg-slate-900 text-pink-400 p-6 rounded-2xl font-mono text-sm space-y-4 shadow-xl">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-2">
+                            <span>1. Albúmina sérica (Sintetizada por hepatocitos):</span>
+                            <select id="cirr-alb" class="bg-slate-800 text-white p-1 border border-slate-700 rounded-lg text-xs mt-1 md:mt-0">
+                                <option value="">Selecciona estado...</option>
+                                <option value="alta">Elevada / Alta</option>
+                                <option value="baja">Muy Baja / Disminuida</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-2">
+                            <span>2. Bilirrubina Total sérica (Causa de la Ictericia):</span>
+                            <select id="cirr-bili" class="bg-slate-800 text-white p-1 border border-slate-700 rounded-lg text-xs mt-1 md:mt-0">
+                                <option value="">Selecciona estado...</option>
+                                <option value="alta">Elevada / Alta</option>
+                                <option value="baja">Muy Baja / Disminuida</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-2">
+                            <span>3. Factores de Coagulación (Protrombina y Fibrinógeno):</span>
+                            <select id="cirr-coag" class="bg-slate-800 text-white p-1 border border-slate-700 rounded-lg text-xs mt-1 md:mt-0">
+                                <option value="">Selecciona estado...</option>
+                                <option value="alta">Elevados / Con exceso</option>
+                                <option value="baja">Marcado Descenso / Déficit</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between pb-2">
+                            <span>4. Exploración Física / Ecografía del Bazo (Efecto H. Portal):</span>
+                            <select id="cirr-bazo" class="bg-slate-800 text-white p-1 border border-slate-700 rounded-lg text-xs mt-1 md:mt-0">
+                                <option value="">Selecciona hallazgo...</option>
+                                <option value="espleno">Esplenomegalia (Aumento)</option>
+                                <option value="atrofia">Atrofia Esplénica (Encogido)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <button onclick="validateCirrosisProfile()" class="bg-pink-800 hover:bg-pink-900 text-white font-bold py-2 px-6 rounded-xl text-sm shadow transition">Validar Perfil Analítico</button>
+                        <p id="cirr-feedback" class="mt-3 font-bold text-sm text-center"></p>
+                    </div>
+                `;
+            }
+        }
+
+        // CONTROLADORES DE VALIDACIÓN DE LÓGICAS INTERACTIVAS
+        function validateHepatitisTrans() {
+            const vha = document.getElementById('v-vha').value;
+            const vhb = document.getElementById('v-vhb').value;
+            const vhc = document.getElementById('v-vhc').value;
+            const vhe = document.getElementById('v-vhe').value;
+            const feedback = document.getElementById('trans-feedback');
+            
+            if (!vha || !vhb || !vhc || !vhe) {
+                feedback.className = "mt-3 text-xs font-bold text-red-600"; 
+                feedback.innerText = "Por favor, selecciona las opciones en todos los virus."; 
+                return;
+            }
+            if (vha === 'fecal' && vhb === 'parenteral' && vhc === 'parenteral' && vhe === 'fecal') {
+                feedback.className = "mt-3 text-xs font-bold text-green-600"; 
+                feedback.innerText = "¡Correcto! VHA y VHE son Fecal-Oral (entéricos). VHB y VHC son Parenterales/Sexuales.";
+            } else {
+                feedback.className = "mt-3 text-xs font-bold text-red-600"; 
+                feedback.innerText = "Incorrecto. Revisa qué virus se transmiten por agua/alimentos contaminados frente a los de vía sanguínea.";
+            }
+        }
+
+        function validateCirrosisProfile() {
+            const alb = document.getElementById('cirr-alb').value;
+            const bili = document.getElementById('cirr-bili').value;
+            const coag = document.getElementById('cirr-coag').value;
+            const bazo = document.getElementById('cirr-bazo').value;
+            const feedback = document.getElementById('cirr-feedback');
+
+            if (!alb || !bili || !coag || !bazo) {
+                feedback.className = "mt-3 text-sm font-bold text-red-500";
+                feedback.innerText = "Faltan parámetros por completar en el informe clínico.";
+                return;
+            }
+
+            if (alb === 'baja' && bili === 'alta' && coag === 'baja' && bazo === 'espleno') {
+                feedback.className = "mt-3 text-sm font-bold text-green-400";
+                feedback.innerText = "¡Excelente! Perfil validado: Insuficiencia hepatocelular (albúmina y coagulación disminuidas), ictericia (bilirrubina elevada) y esplenomegalia por congestión portal.";
+            } else {
+                feedback.className = "mt-3 text-sm font-bold text-red-400";
+                feedback.innerText = "Incorrecto. Repasa los efectos de la pérdida de la función de síntesis hepática y la hipertensión portal.";
+            }
+        }
+
+        // LÓGICA DE CONTROL DRAG & DROP (MÓDULO 2)
+        function allowDrop(e) { e.preventDefault(); e.currentTarget.classList.add('hovered'); }
+        function dragLeave(e) { e.currentTarget.classList.remove('hovered'); }
+        function handleDragStart(e) { e.dataTransfer.setData("text/plain", e.target.id); }
+        function handleDrop(e) {
+            e.preventDefault(); 
+            const zone = e.currentTarget; 
+            zone.classList.remove('hovered');
+            const dragId = e.dataTransfer.getData("text/plain"); 
+            const draggedElement = document.getElementById(dragId);
+            
+            if (draggedElement.getAttribute('data-correct') === zone.getAttribute('data-mechanism')) {
+                zone.querySelector('.target-content').appendChild(draggedElement); 
+                draggedElement.setAttribute('draggable', 'false');
+                draggedElement.className = "p-2 bg-rose-700 text-white text-xs rounded-xl w-full mt-2 text-center font-medium shadow-sm animate-pulse";
+                if (document.getElementById('draggables-container').querySelectorAll('.draggable').length === 0) {
+                    document.getElementById('diarrea-feedback').classList.remove('hidden');
+                }
+            } else { 
+                alert("Asignación incorrecta. Revisa la fisiopatología de este tipo de diarrea."); 
+            }
+        }
+
+        // LÓGICA MULTI-HIT DE PANCREATITIS (MÓDULO 5)
+        let panHits = 0;
+        function checkPan(isCorrect, btn) {
+            if (isCorrect) {
+                if (!btn.classList.contains('bg-red-100')) {
+                    btn.classList.remove('bg-white');
+                    btn.classList.add('bg-red-100', 'border-red-900', 'text-red-900'); 
+                    panHits++;
+                    if (panHits === 3) {
+                        document.getElementById('feedback').innerText = "¡Tríada Confirmada! Marcadores maestros validados para el diagnóstico de pancreatitis aguda.";
+                    }
+                }
+            } else { 
+                btn.classList.add('bg-red-200', 'border-red-400'); 
+                alert('Marcador erróneo. Las transaminasas se elevan de forma aguda en lisis o necrosis celular hepática/biliar, no disminuyen.'); 
+            }
+        }
+
+        // LÓGICA MULTI-HIT DE LITIASIS (MÓDULO 6)
+        let litHits = 0;
+        function checkLit(isCorrect, btn) {
+            if (isCorrect) {
+                if (!btn.classList.contains('bg-rose-100')) {
+                    btn.classList.remove('bg-white');
+                    btn.classList.add('bg-rose-100', 'border-rose-900', 'text-rose-900'); 
+                    litHits++;
+                    if (litHits === 3) {
+                        document.getElementById('lit-feedback').innerText = "¡Patrón de Colestasis Validado! Has completado el informe de obstrucción biliar extrahepática.";
+                    }
+                }
+            } else { 
+                btn.classList.add('bg-red-200', 'border-red-400'); 
+                alert('Este parámetro no es indicativo de un patrón obstructivo mecánico de las vías biliares (colestasis).'); 
+            }
+        }
+    </script>
+</body>
+</html>
